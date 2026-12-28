@@ -1,0 +1,494 @@
+@prefix : <http://exemple.org/ecole#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ecole: <http://exemple.org/ecole#> .
+@base <http://exemple.org/ecole#> .
+
+<http://exemple.org/ecole#> rdf:type owl:Ontology ;
+                             rdfs:label "Graphe de connaissances du lycée"@fr .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://exemple.org/ecole#aPourEleve
+ecole:aPourEleve rdf:type owl:ObjectProperty ;
+                 owl:inverseOf ecole:estInscritDans ;
+                 rdfs:domain ecole:Classe ;
+                 rdfs:range ecole:Eleve ;
+                 rdfs:label "a pour élève"@fr .
+
+
+###  http://exemple.org/ecole#concerneEleve
+ecole:concerneEleve rdf:type owl:ObjectProperty ;
+                    rdfs:domain ecole:Evaluation ;
+                    rdfs:range ecole:Eleve ;
+                    rdfs:label "concerne l'élève"@fr .
+
+
+###  http://exemple.org/ecole#concerneMatiere
+ecole:concerneMatiere rdf:type owl:ObjectProperty ;
+                      rdfs:domain ecole:Evaluation ;
+                      rdfs:range ecole:Matiere ;
+                      rdfs:label "concerne la matière"@fr .
+
+
+###  http://exemple.org/ecole#enseigne
+ecole:enseigne rdf:type owl:ObjectProperty ;
+               rdfs:domain ecole:Enseignant ;
+               rdfs:range ecole:Matiere ;
+               rdfs:label "enseigne la matière"@fr .
+
+
+###  http://exemple.org/ecole#enseigneA
+ecole:enseigneA rdf:type owl:ObjectProperty ;
+                rdfs:domain ecole:Enseignant ;
+                rdfs:range ecole:Classe ;
+                rdfs:label "enseigne à la classe"@fr .
+
+
+###  http://exemple.org/ecole#estInscritDans
+ecole:estInscritDans rdf:type owl:ObjectProperty ;
+                     rdfs:domain ecole:Eleve ;
+                     rdfs:range ecole:Classe ;
+                     rdfs:label "est inscrit dans"@fr .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://exemple.org/ecole#age
+ecole:age rdf:type owl:DatatypeProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain ecole:Eleve ;
+          rdfs:range xsd:integer ;
+          rdfs:label "âge"@fr .
+
+
+###  http://exemple.org/ecole#coefficient
+ecole:coefficient rdf:type owl:DatatypeProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain ecole:Matiere ;
+                  rdfs:range xsd:integer ;
+                  rdfs:label "coefficient"@fr .
+
+
+###  http://exemple.org/ecole#niveau
+ecole:niveau rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain ecole:Classe ;
+             rdfs:range xsd:string ;
+             rdfs:label "niveau"@fr .
+
+
+###  http://exemple.org/ecole#nom
+ecole:nom rdf:type owl:DatatypeProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain ecole:Personne ;
+          rdfs:range xsd:string ;
+          rdfs:label "nom"@fr .
+
+
+###  http://exemple.org/ecole#prenom
+ecole:prenom rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain ecole:Personne ;
+             rdfs:range xsd:string ;
+             rdfs:label "prénom"@fr .
+
+
+###  http://exemple.org/ecole#valeur
+ecole:valeur rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain ecole:Evaluation ;
+             rdfs:range xsd:decimal ;
+             rdfs:label "valeur"@fr .
+
+
+###  http://exemple.org/ecole#ville
+ecole:ville rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain ecole:Eleve ;
+            rdfs:range xsd:string ;
+            rdfs:label "ville"@fr .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://exemple.org/ecole#Classe
+ecole:Classe rdf:type owl:Class ;
+             rdfs:label "Classe scolaire"@fr .
+
+
+###  http://exemple.org/ecole#Eleve
+ecole:Eleve rdf:type owl:Class ;
+            rdfs:subClassOf ecole:Personne ;
+            owl:disjointWith ecole:Enseignant ;
+            rdfs:label "Élève"@fr .
+
+
+###  http://exemple.org/ecole#EleveMajeur
+ecole:EleveMajeur rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( ecole:Eleve
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty ecole:age ;
+                                                               owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                    owl:onDatatype xsd:integer ;
+                                                                                    owl:withRestrictions ( [ xsd:minInclusive 18
+                                                                                                           ]
+                                                                                                         )
+                                                                                  ]
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:subClassOf ecole:Eleve ;
+                  rdfs:label "Élève majeur"@fr .
+
+
+###  http://exemple.org/ecole#Enseignant
+ecole:Enseignant rdf:type owl:Class ;
+                 rdfs:subClassOf ecole:Personne ;
+                 rdfs:label "Enseignant"@fr .
+
+
+###  http://exemple.org/ecole#Evaluation
+ecole:Evaluation rdf:type owl:Class ;
+                 rdfs:label "Évaluation"@fr .
+
+
+###  http://exemple.org/ecole#Matiere
+ecole:Matiere rdf:type owl:Class ;
+              rdfs:label "Matière"@fr .
+
+
+###  http://exemple.org/ecole#Personne
+ecole:Personne rdf:type owl:Class ;
+               rdfs:subClassOf ecole:Evaluation ;
+               rdfs:label "Personne"@fr .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://exemple.org/ecole#Info
+ecole:Info rdf:type owl:NamedIndividual ,
+                    ecole:Matiere ;
+           ecole:coefficient 3 ;
+           rdfs:label "Informatique"@fr .
+
+
+###  http://exemple.org/ecole#Maths
+ecole:Maths rdf:type owl:NamedIndividual ,
+                     ecole:Matiere ;
+            ecole:coefficient 4 ;
+            rdfs:label "Mathématiques"@fr .
+
+
+###  http://exemple.org/ecole#Phy
+ecole:Phy rdf:type owl:NamedIndividual ,
+                   ecole:Matiere ;
+          ecole:coefficient 3 ;
+          rdfs:label "Physique"@fr .
+
+
+###  http://exemple.org/ecole#Premiere_D
+ecole:Premiere_D rdf:type owl:NamedIndividual ,
+                          ecole:Classe ;
+                 ecole:niveau "Première" ;
+                 rdfs:label "Première D"@fr .
+
+
+###  http://exemple.org/ecole#Seconde_C
+ecole:Seconde_C rdf:type owl:NamedIndividual ,
+                         ecole:Classe ;
+                ecole:niveau "Seconde" ;
+                rdfs:label "Seconde C"@fr .
+
+
+###  http://exemple.org/ecole#Terminale_A
+ecole:Terminale_A rdf:type owl:NamedIndividual ,
+                           ecole:Classe ;
+                  ecole:niveau "Terminale" ;
+                  rdfs:label "Terminale A"@fr .
+
+
+###  http://exemple.org/ecole#abdu
+ecole:abdu rdf:type owl:NamedIndividual ,
+                    ecole:Eleve ;
+           ecole:estInscritDans ecole:Seconde_C ;
+           ecole:age 17 ;
+           ecole:nom "Mbarga" ;
+           ecole:prenom "Abdou" ;
+           ecole:ville "Yaoundé" .
+
+
+###  http://exemple.org/ecole#awa
+ecole:awa rdf:type owl:NamedIndividual ,
+                   ecole:Eleve ;
+          ecole:estInscritDans ecole:Seconde_C ;
+          ecole:age 16 ;
+          ecole:nom "Nkeng" ;
+          ecole:prenom "Awa" ;
+          ecole:ville "Douala" .
+
+
+###  http://exemple.org/ecole#bello
+ecole:bello rdf:type owl:NamedIndividual ,
+                     ecole:Enseignant ;
+            ecole:enseigne ecole:Info ;
+            ecole:enseigneA ecole:Premiere_D ,
+                            ecole:Seconde_C ;
+            ecole:nom "Bello" ;
+            ecole:prenom "Oumarou" .
+
+
+###  http://exemple.org/ecole#ev01
+ecole:ev01 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:awa ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 14 .
+
+
+###  http://exemple.org/ecole#ev02
+ecole:ev02 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:awa ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 17 .
+
+
+###  http://exemple.org/ecole#ev03
+ecole:ev03 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:awa ;
+           ecole:concerneMatiere ecole:Phy ;
+           ecole:valeur 12 .
+
+
+###  http://exemple.org/ecole#ev04
+ecole:ev04 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:abdu ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 11 .
+
+
+###  http://exemple.org/ecole#ev05
+ecole:ev05 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:abdu ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 13 .
+
+
+###  http://exemple.org/ecole#ev06
+ecole:ev06 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:abdu ;
+           ecole:concerneMatiere ecole:Phy ;
+           ecole:valeur 9 .
+
+
+###  http://exemple.org/ecole#ev07
+ecole:ev07 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:lea ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 16 .
+
+
+###  http://exemple.org/ecole#ev08
+ecole:ev08 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:lea ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 15 .
+
+
+###  http://exemple.org/ecole#ev09
+ecole:ev09 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:ibrahim ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 9 .
+
+
+###  http://exemple.org/ecole#ev10
+ecole:ev10 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:ibrahim ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 12 .
+
+
+###  http://exemple.org/ecole#ev11
+ecole:ev11 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:ibrahim ;
+           ecole:concerneMatiere ecole:Phy ;
+           ecole:valeur 10 .
+
+
+###  http://exemple.org/ecole#ev12
+ecole:ev12 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:fanta ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 13 .
+
+
+###  http://exemple.org/ecole#ev13
+ecole:ev13 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:fanta ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 18 .
+
+
+###  http://exemple.org/ecole#ev14
+ecole:ev14 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:sani ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 8 .
+
+
+###  http://exemple.org/ecole#ev15
+ecole:ev15 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:sani ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 10 .
+
+
+###  http://exemple.org/ecole#ev16
+ecole:ev16 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:grace ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 15 .
+
+
+###  http://exemple.org/ecole#ev17
+ecole:ev17 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:grace ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 16 .
+
+
+###  http://exemple.org/ecole#ev18
+ecole:ev18 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:grace ;
+           ecole:concerneMatiere ecole:Phy ;
+           ecole:valeur 14 .
+
+
+###  http://exemple.org/ecole#ev19
+ecole:ev19 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:yusuf ;
+           ecole:concerneMatiere ecole:Maths ;
+           ecole:valeur 12 .
+
+
+###  http://exemple.org/ecole#ev20
+ecole:ev20 rdf:type owl:NamedIndividual ,
+                    ecole:Evaluation ;
+           ecole:concerneEleve ecole:yusuf ;
+           ecole:concerneMatiere ecole:Info ;
+           ecole:valeur 11 .
+
+
+###  http://exemple.org/ecole#fanta
+ecole:fanta rdf:type owl:NamedIndividual ,
+                     ecole:Eleve ;
+            ecole:estInscritDans ecole:Premiere_D ;
+            ecole:age 17 ;
+            ecole:nom "Hamadou" ;
+            ecole:prenom "Fanta" ;
+            ecole:ville "Maroua" .
+
+
+###  http://exemple.org/ecole#fotso
+ecole:fotso rdf:type owl:NamedIndividual ,
+                     ecole:Enseignant ;
+            ecole:enseigne ecole:Phy ;
+            ecole:enseigneA ecole:Premiere_D ,
+                            ecole:Terminale_A ;
+            ecole:nom "Fotso" ;
+            ecole:prenom "Clarisse" .
+
+
+###  http://exemple.org/ecole#grace
+ecole:grace rdf:type owl:NamedIndividual ,
+                     ecole:Eleve ;
+            ecole:estInscritDans ecole:Terminale_A ;
+            ecole:age 19 ;
+            ecole:nom "Ewane" ;
+            ecole:prenom "Grace" ;
+            ecole:ville "Douala" .
+
+
+###  http://exemple.org/ecole#ibrahim
+ecole:ibrahim rdf:type owl:NamedIndividual ,
+                       ecole:Eleve ;
+              ecole:estInscritDans ecole:Premiere_D ;
+              ecole:age 18 ;
+              ecole:nom "Bouba" ;
+              ecole:prenom "Ibrahim" ;
+              ecole:ville "Garoua" .
+
+
+###  http://exemple.org/ecole#lea
+ecole:lea rdf:type owl:NamedIndividual ,
+                   ecole:Eleve ;
+          ecole:estInscritDans ecole:Seconde_C ;
+          ecole:age 16 ;
+          ecole:nom "Tchoua" ;
+          ecole:prenom "Léa" ;
+          ecole:ville "Garoua" .
+
+
+###  http://exemple.org/ecole#nkou
+ecole:nkou rdf:type owl:NamedIndividual ,
+                    ecole:Enseignant ;
+           ecole:enseigne ecole:Maths ;
+           ecole:enseigneA ecole:Premiere_D ,
+                           ecole:Seconde_C ,
+                           ecole:Terminale_A ;
+           ecole:nom "Nkou" ;
+           ecole:prenom "Berthe" .
+
+
+###  http://exemple.org/ecole#sani
+ecole:sani rdf:type owl:NamedIndividual ,
+                    ecole:Eleve ;
+           ecole:estInscritDans ecole:Premiere_D ;
+           ecole:age 18 ;
+           ecole:nom "Ndzana" ;
+           ecole:prenom "Sani" ;
+           ecole:ville "Yaoundé" .
+
+
+###  http://exemple.org/ecole#yusuf
+ecole:yusuf rdf:type owl:NamedIndividual ,
+                     ecole:Eleve ;
+            ecole:estInscritDans ecole:Terminale_A ;
+            ecole:age 19 ;
+            ecole:nom "Fotsing" ;
+            ecole:prenom "Yusufa" ;
+            ecole:ville "Bafoussam" .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
